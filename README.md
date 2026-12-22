@@ -4,7 +4,15 @@
 
 ## 安装
 
-把完整的 `liuliang-film` 目录安装到客户端技能目录，例如 `~/.agents/skills/liuliang-film/`。更新前备份旧版和在制工程，旧工程需保留对应的代码、素材和回执。重启客户端后可用 `$liuliang-film` 描述任务。
+仓库根目录就是技能目录。首次安装到 Codex 时可运行以下命令。
+
+```sh
+mkdir -p "$HOME/.agents/skills"
+git clone https://github.com/2738suahduisahgdias/liuliang-film.git "$HOME/.agents/skills/liuliang-film"
+cd "$HOME/.agents/skills/liuliang-film"
+```
+
+也可以[下载 ZIP](https://github.com/2738suahduisahgdias/liuliang-film/archive/refs/heads/main.zip)，解压后将包含 `SKILL.md` 的目录命名为 `liuliang-film`，放入客户端技能目录。已有同名技能时，先备份旧版和在制工程，保留对应的代码、素材和回执。请在仓库外为每轮制作新建空目录，避免把原片和制作记录提交到 GitHub。重启客户端后可用 `$liuliang-film` 描述任务。
 
 当前测试环境为 macOS 和 Python 3.12。需要 FFmpeg、ffprobe、系统中文字形及相应字体索引。三维渲染还需要 OpenGL 3.3 和四倍多重采样。在技能目录执行以下命令。
 
@@ -40,5 +48,7 @@ python3 -B scripts/panel.py --open
 从技能目录运行 `python3 -B scripts/produce_sources.py --test`。可用 `LL_FILM_RAW` 指向授权的动态实拍原件，未指定时会跳过该项测试。运行 `python3 scripts/shot.py --help` 查看单镜预演工具，`python3 scripts/check_cut.py 成片.mp4 --require-audio` 可检查音轨和解码。原有检索工具可通过 `YINGXU_ROOT` 指向自备的 webapp 目录。
 
 ## 来源与许可
+
+独立仓库从[刘量 · AI 视频制作与场景化剪辑技能库的电影制作目录](https://github.com/2738suahduisahgdias/liuliang-studio/tree/327ced2123a7b0939bd399371a21712b44c5fb31/skills/liuliang-film)拆出。两个仓库分别维护。
 
 本技能采用 [MIT 许可证](LICENSE)。电影制作引擎集成了 Leonxlnx 的 [Cinetic Studio v3.0.0](https://github.com/Leonxlnx/cinetic/releases/tag/v3.0.0) 算法、复审页面和曲目检索数据，保留[上游许可](scripts/film_v3/cinetic/LICENSE.txt)。曲目检索仅提供线索，录音和其他第三方素材需单独核实使用范围。
